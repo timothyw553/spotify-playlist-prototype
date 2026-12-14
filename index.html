@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Spotify Mobile — Playlist Editing Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="presentation-stage">
+    <!-- Subtle study demo bar strictly outside the Spotify mobile UI -->
+    <aside class="study-controls-bar" id="study-controls-bar" aria-label="Study Demo Controls">
+      <div class="study-controls-header">
+        <span class="study-controls-label">
+          <span class="study-dot" aria-hidden="true"></span>
+          Study Demo Controls
+        </span>
+        <div class="study-header-actions">
+          <button
+            type="button"
+            class="study-toggle-btn"
+            id="study-toggle-btn"
+            aria-expanded="false"
+            aria-controls="study-controls-body"
+            title="Expand or collapse playlist switcher"
+          >
+            Show Playlists
+          </button>
+          <button type="button" class="study-reset-btn" id="study-reset-btn">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path fill="currentColor" d="M8 2.5a5.5 5.5 0 1 0 5.19 7.33.75.75 0 0 1 1.42.49A7 7 0 1 1 8 1a6.97 6.97 0 0 1 4.95 2.05L14.5 1.5V6H10l1.89-1.89A5.48 5.48 0 0 0 8 2.5Z" />
+            </svg>
+            Reset Demo
+          </button>
+        </div>
+      </div>
+      <div class="study-controls-body" id="study-controls-body" hidden>
+        <div class="study-switcher" id="study-playlist-switcher" role="group" aria-label="Quick playlist switcher"></div>
+      </div>
+    </aside>
+
+    <!-- Sleek Phone Device Frame -->
+    <main class="phone-bezel" aria-label="Spotify Mobile Prototype">
+      <div class="phone-screen" id="phone-screen">
+        <!-- iOS Top Status Bar (hidden automatically on small real mobile screens) -->
+        <div class="ios-status-bar" aria-hidden="true">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-icons">
+            <svg viewBox="0 0 18 12" width="16" height="11">
+              <rect x="1" y="7" width="2.5" height="4" rx="0.7" fill="currentColor" />
+              <rect x="5" y="5" width="2.5" height="6" rx="0.7" fill="currentColor" />
+              <rect x="9" y="3" width="2.5" height="8" rx="0.7" fill="currentColor" />
+              <rect x="13" y="1" width="2.5" height="10" rx="0.7" fill="currentColor" />
+            </svg>
+            <svg viewBox="0 0 16 12" width="15" height="11">
+              <path fill="currentColor" d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Zm-3.6-2a5.2 5.2 0 0 1 7.2 0l-1.1 1.1a3.6 3.6 0 0 0-5 0L4.4 7.6Zm-2.6-2.6a8.8 8.8 0 0 1 12.4 0l-1.1 1.1a7.2 7.2 0 0 0-10.2 0L1.8 5Z" />
+            </svg>
+            <svg viewBox="0 0 25 12" width="22" height="11">
+              <rect x="0.75" y="1" width="20.5" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55" />
+              <rect x="2.2" y="2.5" width="16" height="7" rx="1.2" fill="currentColor" />
+              <path d="M22.5 4v4a1.5 1.5 0 0 0 0-4Z" fill="currentColor" opacity="0.6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Primary Scrollable / Tabbed App Viewport -->
+        <div class="app-viewport" id="app-viewport">
+          <!-- PLAYLIST DETAIL VIEW -->
+          <section class="app-view is-active" id="view-playlist" aria-label="Playlist view">
+            <div class="playlist-scroll" id="playlist-scroll">
+              <!-- Sticky Top Bar -->
+              <header class="playlist-sticky-top" id="playlist-sticky-top">
+                <!-- Default Browse Header -->
+                <div class="top-bar-mode top-bar-browse" id="top-bar-browse">
+                  <button type="button" class="icon-btn back-btn" id="playlist-back-btn" aria-label="Back to Your Library">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                      <path fill="currentColor" d="M15.957 2.793a1 1 0 0 1 0 1.414L8.164 12l7.793 7.793a1 1 0 1 1-1.414 1.414L5.336 12l9.207-9.207a1 1 0 0 1 1.414 0Z" />
+                    </svg>
+                  </button>
+                  <span class="sticky-collapsed-title" id="sticky-collapsed-title">Late Night Study Mix</span>
+                  <button type="button" class="recent-changes-pill" id="recent-changes-btn" aria-label="Open Recent Changes history">
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path fill="currentColor" d="M12 4a8 8 0 1 0 7.75 10 .9.9 0 0 1 1.74.45A9.8 9.8 0 1 1 12 2.2c2.83 0 5.38 1.2 7.17 3.12V3.1a.9.9 0 0 1 1.8 0v4.4a.9.9 0 0 1-.9.9h-4.4a.9.9 0 0 1 0-1.8h2.2A8 8 0 0 0 12 4Zm.9 4.2a.9.9 0 0 0-1.8 0v4.15c0 .27.12.52.32.7l2.7 2.35a.9.9 0 1 0 1.18-1.36L12.9 11.9V8.2Z" />
+                    </svg>
+                    <span>Recent Changes</span>
+                    <span class="recent-badge" id="recent-changes-badge">0</span>
+                  </button>
+                </div>
+
+                <!-- Organize Mode Header -->
+                <div class="top-bar-mode top-bar-organize" id="top-bar-organize" hidden>
+                  <div class="organize-header-left">
+                    <span class="organize-count" id="organize-selected-count">0 selected</span>
+                    <button type="button" class="mini-pill-btn" id="organize-select-all-btn">Select All</button>
+                    <button type="button" class="mini-pill-btn ghost" id="organize-clear-btn" hidden>Clear</button>
+                  </div>
+                  <button type="button" class="done-pill-btn" id="organize-done-btn">Done</button>
+                </div>
+
+                <!-- Reorder Mode Header -->
+                <div class="top-bar-mode top-bar-reorder" id="top-bar-reorder" hidden>
+                  <div class="reorder-header-left">
+                    <span class="reorder-header-title" id="reorder-header-title">Reorder track</span>
+                    <span class="reorder-header-sub">Drag &#8801; handles or use bar below</span>
+                  </div>
+                  <button type="button" class="done-pill-btn green" id="reorder-top-done-btn">Done</button>
+                </div>
+              </header>
+
+              <!-- Playlist Hero Header -->
+              <div class="playlist-hero" id="playlist-hero">
+                <div class="hero-ambient-bg" id="hero-ambient-bg"></div>
+                <div class="playlist-cover-mosaic" id="playlist-cover-mosaic" aria-hidden="true"></div>
+                <div class="playlist-meta-block">
+                  <h1 class="playlist-title" id="playlist-title">Late Night Study Mix</h1>
+                  <p class="playlist-description" id="playlist-description"></p>
+                  <div class="playlist-creator-row">
+                    <span class="creator-avatar" aria-hidden="true">T</span>
+                    <span class="creator-name">Timothy</span>
+                    <span class="meta-dot" aria-hidden="true">&bull;</span>
+                    <span class="playlist-stats" id="playlist-stats">16 songs, 1 hr 10 min</span>
+                  </div>
+                </div>
+
+                <!-- Action Row (Shuffle/Download on left, Organize + Play on right) -->
+                <div class="playlist-actions-row" id="playlist-actions-row">
+                  <div class="actions-left">
+                    <button type="button" class="icon-btn subtle-action" id="shuffle-toggle-btn" aria-label="Toggle shuffle" aria-pressed="false" title="Shuffle">
+                      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <path fill="currentColor" d="M16.8 3.3a.9.9 0 0 1 1.27 0l2.65 2.65a.9.9 0 0 1 0 1.27l-2.65 2.65a.9.9 0 1 1-1.27-1.27l1.12-1.12H16c-1.57 0-2.62.78-3.8 2.48l-.56.83a.9.9 0 0 1-1.5-.99l.58-.86c1.43-2.1 2.93-3.25 5.28-3.25h1.92L16.8 4.57a.9.9 0 0 1 0-1.27ZM4 6.6c0-.5.4-.9.9-.9h2.2c2.17 0 3.63 1.07 4.94 3.01l.32.49-1.08 1.6-.32-.47C9.93 8.8 8.9 8.1 7.1 8.1H4.9a.9.9 0 0 1-.9-.9Zm12.8 7.53a.9.9 0 0 1 1.27 0l2.65 2.65a.9.9 0 0 1 0 1.27l-2.65 2.65a.9.9 0 1 1-1.27-1.27l1.12-1.12H16c-2.35 0-3.85-1.15-5.28-3.25l-.58-.86.1-.15-.12.18c-1.14-1.68-2.17-2.4-3.92-2.4H4.9a.9.9 0 1 1 0-1.8h1.3c2.44 0 3.96 1.13 5.42 3.29l.58.86c1.18 1.7 2.23 2.48 3.8 2.48h1.92l-1.12-1.12a.9.9 0 0 1 0-1.27Z" />
+                      </svg>
+                      <span class="shuffle-dot" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="icon-btn subtle-action" id="download-toggle-btn" aria-label="Offline download" aria-pressed="true" title="Downloaded">
+                      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                        <path fill="currentColor" d="M12 6.8a.9.9 0 0 1 .9.9v5.45l1.95-1.95a.9.9 0 1 1 1.27 1.27l-3.48 3.49a.9.9 0 0 1-1.28 0l-3.48-3.49a.9.9 0 1 1 1.27-1.27l1.95 1.95V7.7a.9.9 0 0 1 .9-.9Z" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="actions-right">
+                    <button type="button" class="organize-cta-btn" id="enter-organize-btn">
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path fill="currentColor" d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 4 6.5Zm0 5.5A1.5 1.5 0 0 1 5.5 10.5h9a1.5 1.5 0 0 1 0 3h-9A1.5 1.5 0 0 1 4 12Zm1.5 4a1.5 1.5 0 0 0 0 3h6a1.5 1.5 0 0 0 0-3h-6Zm11.72 1.22 2.47-2.47a.85.85 0 1 1 1.2 1.2l-3.07 3.07a.85.85 0 0 1-1.2 0l-1.42-1.42a.85.85 0 1 1 1.2-1.2l.82.82Z" />
+                      </svg>
+                      <span>Organize</span>
+                    </button>
+
+                    <button type="button" class="play-circle-btn" id="playlist-play-btn" aria-label="Play playlist">
+                      <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                        <path fill="currentColor" d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z" />
+                      </svg>
+                      <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" hidden>
+                        <path fill="currentColor" d="M6.75 4.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v15.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75V4.25Zm7.5 0a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v15.5a.75.75 0 0 1-.75.75H15a.75.75 0 0 1-.75-.75V4.25Z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Persistent Sticky In-Playlist Search & Sort Controls -->
+              <div class="playlist-tools-sticky" id="playlist-tools-sticky">
+                <div class="search-sort-row">
+                  <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                      <path fill="currentColor" d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28Zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.407 3.273 7.407 7.279-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.279Z" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="playlist-search-input"
+                      class="playlist-search-input"
+                      placeholder="Search this playlist"
+                      autocomplete="off"
+                      aria-label="Search this playlist"
+                    />
+                    <button
+                      type="button"
+                      id="playlist-search-clear"
+                      class="search-clear-btn"
+                      aria-label="Clear search"
+                      hidden
+                    >
+                      &times;
+                    </button>
+                  </div>
+
+                  <button type="button" class="sort-pill-btn" id="sort-pill-btn" aria-haspopup="dialog" aria-label="Change sort order">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                      <path fill="currentColor" d="M1 3.5a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 3.5Zm2 4.5a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 8Zm2 4.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z" />
+                    </svg>
+                    <span id="sort-pill-label">Custom order</span>
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+                      <path fill="currentColor" d="M3.22 5.97a.75.75 0 0 1 1.06 0L8 9.69l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 7.03a.75.75 0 0 1 0-1.06Z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Filter count status -->
+                <div class="tools-status-strip" id="search-status-strip" hidden>
+                  <span id="search-status-text">Showing 3 of 16 songs</span>
+                  <button type="button" class="strip-action-link" id="search-strip-clear">Clear filter</button>
+                </div>
+
+                <!-- Non-custom sort warning strip -->
+                <div class="tools-status-strip sort-warning" id="sort-notice-strip" hidden>
+                  <span id="sort-notice-text">Sorted by Title &middot; Reorder needs Custom order</span>
+                  <button type="button" class="strip-action-pill" id="switch-custom-order-btn">Use Custom order</button>
+                </div>
+              </div>
+
+              <!-- Track Rows Container -->
+              <div class="track-list-wrap">
+                <ul class="track-list" id="track-list" role="list"></ul>
+
+                <div class="empty-state" id="track-empty-state" hidden>
+                  <p class="empty-title" id="track-empty-title">No matching tracks</p>
+                  <p class="empty-subtitle" id="track-empty-sub">Try another song title or artist name.</p>
+                  <button type="button" class="empty-action-btn" id="track-empty-action">Clear search</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- YOUR LIBRARY VIEW -->
+          <section class="app-view" id="view-library" aria-label="Your Library" hidden>
+            <div class="tab-scroll">
+              <header class="tab-header">
+                <div class="tab-header-top">
+                  <div class="tab-header-left">
+                    <span class="creator-avatar large" aria-hidden="true">T</span>
+                    <h1 class="tab-title">Your Library</h1>
+                  </div>
+                  <button type="button" class="recent-changes-pill compact" id="library-recent-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="currentColor" d="M12 4a8 8 0 1 0 7.75 10 .9.9 0 0 1 1.74.45A9.8 9.8 0 1 1 12 2.2c2.83 0 5.38 1.2 7.17 3.12V3.1a.9.9 0 0 1 1.8 0v4.4a.9.9 0 0 1-.9.9h-4.4a.9.9 0 0 1 0-1.8h2.2A8 8 0 0 0 12 4Zm.9 4.2a.9.9 0 0 0-1.8 0v4.15c0 .27.12.52.32.7l2.7 2.35a.9.9 0 1 0 1.18-1.36L12.9 11.9V8.2Z" />
+                    </svg>
+                    <span>Changes</span>
+                    <span class="recent-badge" id="library-recent-badge">0</span>
+                  </button>
+                </div>
+                <div class="library-chips">
+                  <span class="chip active">Playlists</span>
+                  <span class="chip">5 playlists</span>
+                </div>
+              </header>
+              <ul class="library-list" id="library-playlist-list" role="list"></ul>
+            </div>
+          </section>
+
+          <!-- HOME VIEW -->
+          <section class="app-view" id="view-home" aria-label="Home" hidden>
+            <div class="tab-scroll">
+              <header class="tab-header">
+                <div class="tab-header-top">
+                  <div class="tab-header-left">
+                    <span class="creator-avatar large" aria-hidden="true">T</span>
+                    <h1 class="tab-title">Good evening</h1>
+                  </div>
+                </div>
+                <div class="library-chips">
+                  <span class="chip active">All</span>
+                  <span class="chip">Music</span>
+                  <span class="chip">Study &amp; Focus</span>
+                </div>
+              </header>
+              <div class="home-section">
+                <h2 class="home-section-title">Jump back in</h2>
+                <div class="home-grid" id="home-playlist-grid"></div>
+              </div>
+              <div class="home-section">
+                <h2 class="home-section-title">Your mixes</h2>
+                <div class="home-cards-row" id="home-mix-cards"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- GLOBAL SEARCH VIEW -->
+          <section class="app-view" id="view-search" aria-label="Search" hidden>
+            <div class="tab-scroll">
+              <header class="tab-header">
+                <h1 class="tab-title">Search</h1>
+                <div class="global-search-box">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="currentColor" d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28Zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.407 3.273 7.407 7.279-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.279Z" />
+                  </svg>
+                  <input
+                    type="text"
+                    id="global-search-input"
+                    placeholder="What do you want to listen to?"
+                    autocomplete="off"
+                    aria-label="Search across all playlists"
+                  />
+                  <button type="button" id="global-search-clear" class="search-clear-btn dark" hidden>&times;</button>
+                </div>
+              </header>
+              <div class="global-search-results" id="global-search-results"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- NON-BLOCKING TOAST REGION (always positioned dynamically above #bottom-chrome) -->
+        <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- ACTIVE BOTTOM CHROME STACK (only one mode bar active at a time) -->
+        <div class="bottom-chrome" id="bottom-chrome">
+          <!-- Mode: Browse (Mini-Player + Spotify Bottom Nav) -->
+          <div class="bottom-mode-browse" id="bottom-mode-browse">
+            <div class="mini-player" id="mini-player" role="region" aria-label="Mini player">
+              <div class="mini-player-art" id="mini-player-art" aria-hidden="true"></div>
+              <div class="mini-player-info">
+                <div class="mini-player-title" id="mini-player-title">Midnight City</div>
+                <div class="mini-player-artist" id="mini-player-artist">M83</div>
+              </div>
+              <span class="mini-device-icon" aria-hidden="true" title="Available devices">
+                <svg viewBox="0 0 24 24" width="19" height="19">
+                  <path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6Zm0 1.6h12a.4.4 0 0 1 .4.4v16a.4.4 0 0 1-.4.4H6a.4.4 0 0 1-.4-.4V4a.4.4 0 0 1 .4-.4ZM12 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0 4.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 1.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8Z" />
+                </svg>
+              </span>
+              <button type="button" class="mini-heart-btn" id="mini-heart-btn" aria-label="Saved to Liked Songs" aria-pressed="true">
+                <svg class="mini-icon-saved" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 7.8-5.6 5.6a.9.9 0 0 1-1.27 0l-2.53-2.53a.9.9 0 1 1 1.27-1.27l1.9 1.9 4.96-4.97a.9.9 0 1 1 1.27 1.27Z" />
+                </svg>
+                <svg class="mini-icon-unsaved" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+                  <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.7a8.3 8.3 0 1 1 0 16.6 8.3 8.3 0 0 1 0-16.6Zm.85 4.45a.85.85 0 0 0-1.7 0v3h-3a.85.85 0 0 0 0 1.7h3v3a.85.85 0 0 0 1.7 0v-3h3a.85.85 0 0 0 0-1.7h-3v-3Z" />
+                </svg>
+              </button>
+              <button type="button" class="mini-play-btn" id="mini-play-btn" aria-label="Play or pause">
+                <svg class="mini-icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M7.5 4.65c0-.66.71-1.08 1.29-.75l11.2 6.35c.58.33.58 1.17 0 1.5l-11.2 6.35a.86.86 0 0 1-1.29-.75V4.65Z" />
+                </svg>
+                <svg class="mini-icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+                  <path fill="currentColor" d="M6.5 4.75a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v14.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75V4.75Zm7 0a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v14.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75V4.75Z" />
+                </svg>
+              </button>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" id="mini-progress-fill"></div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav" aria-label="Main navigation">
+              <button type="button" class="nav-tab" data-tab="home">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path fill="currentColor" d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33Zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33Z" />
+                </svg>
+                <span>Home</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="search">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path fill="currentColor" d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28Zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.407 3.273 7.407 7.279-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.279Z" />
+                </svg>
+                <span>Search</span>
+              </button>
+              <button type="button" class="nav-tab is-active" data-tab="library">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path fill="currentColor" d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9 2a1 1 0 0 0-1 1v18a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1z" />
+                </svg>
+                <span>Your Library</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Mode: Organize Action Dock -->
+          <div class="organize-dock" id="organize-dock" hidden>
+            <div class="dock-hint" id="organize-dock-hint">Tap songs above to select multiple tracks</div>
+            <div class="organize-quick-move" id="organize-quick-move" hidden aria-label="One-tap quick move destinations"></div>
+            <div class="organize-dock-actions">
+              <button type="button" class="dock-action-btn" id="dock-move-btn" disabled>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h3.59a2.5 2.5 0 0 1 1.77.73l1.41 1.42c.19.19.44.3.71.3H17.5A2.5 2.5 0 0 1 20 8v2.5a.9.9 0 0 1-1.8 0V8a.7.7 0 0 0-.7-.7h-3.52a2.5 2.5 0 0 1-1.77-.73L10.8 5.15a.7.7 0 0 0-.5-.2H6.5a.7.7 0 0 0-.7.7v11.85a.7.7 0 0 0 .7.7h4.5a.9.9 0 1 1 0 1.8H6.5A2.5 2.5 0 0 1 4 17.5v-12Zm12.7 7.2a.9.9 0 0 1 1.27 0l3.1 3.1a.9.9 0 0 1 0 1.27l-3.1 3.1a.9.9 0 1 1-1.27-1.27l1.56-1.57H13.5a.9.9 0 1 1 0-1.8h4.76l-1.56-1.56a.9.9 0 0 1 0-1.27Z" />
+                </svg>
+                <span>Move</span>
+              </button>
+              <button type="button" class="dock-action-btn" id="dock-copy-btn" disabled>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M8.5 3A2.5 2.5 0 0 0 6 5.5v10A2.5 2.5 0 0 0 8.5 18h8a2.5 2.5 0 0 0 2.5-2.5v-10A2.5 2.5 0 0 0 16.5 3h-8Zm-.7 2.5a.7.7 0 0 1 .7-.7h8a.7.7 0 0 1 .7.7v10a.7.7 0 0 1-.7.7h-8a.7.7 0 0 1-.7-.7v-10ZM3.9 7.8a.9.9 0 0 0-1.8 0V19a3 3 0 0 0 3 3h9.2a.9.9 0 1 0 0-1.8H5.1A1.2 1.2 0 0 1 3.9 19V7.8Z" />
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button type="button" class="dock-action-btn" id="dock-reorder-btn" disabled>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M7.64 3.36a.9.9 0 0 1 1.27 0l3 3a.9.9 0 1 1-1.27 1.28L9.18 6.17V16.5a.9.9 0 1 1-1.8 0V6.17L5.91 7.64a.9.9 0 0 1-1.27-1.28l3-3Zm8.72 17.28a.9.9 0 0 1-1.27 0l-3-3a.9.9 0 1 1 1.27-1.28l1.46 1.47V7.5a.9.9 0 1 1 1.8 0v10.33l1.47-1.47a.9.9 0 1 1 1.27 1.28l-3 3Z" />
+                </svg>
+                <span>Reorder</span>
+              </button>
+              <button type="button" class="dock-action-btn danger" id="dock-remove-btn" disabled>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="currentColor" d="M9.5 3a1.5 1.5 0 0 0-1.42 1.03L7.76 5H4.5a.9.9 0 0 0 0 1.8h1.1l.98 11.75A2.5 2.5 0 0 0 9.07 21h5.86a2.5 2.5 0 0 0 2.49-2.45l.98-11.75h1.1a.9.9 0 1 0 0-1.8h-3.26l-.32-.97A1.5 1.5 0 0 0 14.5 3h-5Zm-2.1 3.8h9.2l-.96 11.6a.7.7 0 0 1-.7.65H9.07a.7.7 0 0 1-.7-.65L7.4 6.8Zm2.85 2.6a.85.85 0 0 1 .85.85v5.5a.85.85 0 1 1-1.7 0v-5.5a.85.85 0 0 1 .85-.85Zm3.5 0a.85.85 0 0 1 .85.85v5.5a.85.85 0 1 1-1.7 0v-5.5a.85.85 0 0 1 .85-.85Z" />
+                </svg>
+                <span>Remove</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode: Persistent Reorder Bottom Bar -->
+          <div class="reorder-bar" id="reorder-bar" hidden>
+            <div class="reorder-bar-meta">
+              <div class="reorder-pos-badge" id="reorder-pos-indicator">Position 1 of 16</div>
+              <button type="button" class="reorder-done-btn" id="reorder-bottom-done-btn">Done</button>
+            </div>
+            <div class="reorder-bar-controls">
+              <button type="button" class="reorder-ctrl-btn" id="reorder-top-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M5 4.9a.9.9 0 0 1 .9-.9h12.2a.9.9 0 1 1 0 1.8H5.9A.9.9 0 0 1 5 4.9Zm6.36 2.86a.9.9 0 0 1 1.28 0l5 5a.9.9 0 1 1-1.28 1.28L12.9 10.57V19.1a.9.9 0 1 1-1.8 0v-8.53l-3.46 3.47a.9.9 0 1 1-1.28-1.28l5-5Z" />
+                </svg>
+                <span>Top</span>
+              </button>
+              <button type="button" class="reorder-ctrl-btn" id="reorder-up-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M11.36 4.86a.9.9 0 0 1 1.28 0l5.5 5.5a.9.9 0 1 1-1.28 1.28l-3.96-3.97V19.1a.9.9 0 1 1-1.8 0V7.67l-3.96 3.97a.9.9 0 1 1-1.28-1.28l5.5-5.5Z" />
+                </svg>
+                <span>Move Up</span>
+              </button>
+              <button type="button" class="reorder-ctrl-btn" id="reorder-down-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M12.64 19.14a.9.9 0 0 1-1.28 0l-5.5-5.5a.9.9 0 1 1 1.28-1.28l3.96 3.97V4.9a.9.9 0 1 1 1.8 0v11.43l3.96-3.97a.9.9 0 1 1 1.28 1.28l-5.5 5.5Z" />
+                </svg>
+                <span>Move Down</span>
+              </button>
+              <button type="button" class="reorder-ctrl-btn" id="reorder-bottom-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M5 19.1a.9.9 0 0 1 .9-.9h12.2a.9.9 0 1 1 0 1.8H5.9a.9.9 0 0 1-.9-.9Zm6.36-2.86-5-5a.9.9 0 1 1 1.28-1.28l3.46 3.47V4.9a.9.9 0 1 1 1.8 0v8.53l3.46-3.47a.9.9 0 1 1 1.28 1.28l-5 5a.9.9 0 0 1-1.28 0Z" />
+                </svg>
+                <span>Bottom</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL / BOTTOM SHEET OVERLAY (inside phone viewport) -->
+        <div class="sheet-overlay" id="sheet-overlay" hidden aria-hidden="true">
+          <div class="sheet-backdrop" id="sheet-backdrop"></div>
+          <section class="bottom-sheet" id="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <div class="sheet-grabber" aria-hidden="true"></div>
+            <div class="sheet-content" id="sheet-content"></div>
+          </section>
+        </div>
+
+        <!-- Floating Drag Ghost Layer -->
+        <div class="drag-layer" id="drag-layer" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
